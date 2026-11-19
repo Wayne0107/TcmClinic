@@ -44,5 +44,21 @@ useJsonLd(() =>
         </div>
       </div>
     </section>
+
+    <section
+      v-if="offers?.flyers.length"
+      class="section bg-blush-bg"
+      aria-labelledby="flyers-title"
+    >
+      <div class="wrap">
+        <SectionHead
+          heading-id="flyers-title"
+          en="LEAFLET"
+          title="診所宣傳單張"
+          lead="診症價目、新客優惠、治療服務及兩間分店資料一覽。"
+        />
+        <div class="mt-12"><FlyerGallery :flyers="offers.flyers" /></div>
+      </div>
+    </section>
   </div>
 </template>

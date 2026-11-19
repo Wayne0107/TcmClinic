@@ -54,6 +54,16 @@
     "width": 1200,
     "height": 1600
   },
+  "flyer-clinic": {
+    "widths": [400, 800, 1200, 1600, 2000],
+    "width": 2000,
+    "height": 1414
+  },
+  "flyer-offers": {
+    "widths": [400, 800, 1200, 1600, 2000],
+    "width": 2000,
+    "height": 1414
+  },
   "herb-wall-wide": {
     "widths": [400, 800, 1200, 1600],
     "width": 1600,

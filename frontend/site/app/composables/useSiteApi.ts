@@ -6,6 +6,7 @@ import type {
   Doctor,
   FaqPageContent,
   HomeContent,
+  ImageRef,
   InfoPage,
   Offer,
   Paged,
@@ -82,7 +83,9 @@ export function usePost(slug: string) {
 }
 
 export function useOffers() {
-  return useFetch<{ items: Offer[]; notes: string[] }>('/api/offers', { key: 'offers' })
+  return useFetch<{ items: Offer[]; notes: string[]; flyers: ImageRef[] }>('/api/offers', {
+    key: 'offers',
+  })
 }
 
 export interface BookingOptions {
