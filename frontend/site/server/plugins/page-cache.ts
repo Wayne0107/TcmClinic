@@ -7,7 +7,7 @@ export default defineNitroPlugin((nitroApp) => {
   nitroApp.hooks.hook('render:response', (response, { event }) => {
     // 錯誤頁不快取，避免暫時性的 404／500 被 CDN 留住
     if (event.path.startsWith('/__nuxt_error') || (response.statusCode ?? 200) >= 400) return
-    // routeRules 已指定的路徑（如 /booking 的 no-store）以其為準
+    // routeRules 已指定的路徑（如 /api 的 no-store）以其為準
     if (getResponseHeader(event, 'cache-control')) return
     const headers = (response.headers ??= {})
     headers['cache-control'] ??= PAGE_CACHE_CONTROL

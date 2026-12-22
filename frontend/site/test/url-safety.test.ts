@@ -4,7 +4,7 @@ import { safeHref, trailingSlashRedirect } from '#shared/utils/url'
 describe('trailingSlashRedirect', () => {
   // 情境：一般頁面結尾多了斜線 → 導向無斜線版本並保留查詢字串。
   it('去掉結尾斜線並保留查詢字串', () => {
-    expect(trailingSlashRedirect('/about/', '?a=1')).toBe('/about?a=1')
+    expect(trailingSlashRedirect('/blog/', '?a=1')).toBe('/blog?a=1')
     expect(trailingSlashRedirect('/blog/page/2//', '')).toBe('/blog/page/2')
   })
 
@@ -12,7 +12,7 @@ describe('trailingSlashRedirect', () => {
   it('首頁、API 與正常網址不導向', () => {
     expect(trailingSlashRedirect('/', '')).toBeNull()
     expect(trailingSlashRedirect('/api/posts/', '')).toBeNull()
-    expect(trailingSlashRedirect('/about', '')).toBeNull()
+    expect(trailingSlashRedirect('/blog', '')).toBeNull()
   })
 
   // 情境：路徑開頭是多個斜線或反斜線（如 //evil.com/）→ 導向目標仍是站內路徑，不可變成 //evil.com（開放重新導向）。
@@ -27,7 +27,7 @@ describe('safeHref', () => {
   // 情境：站內路徑、錨點、https、電話、WhatsApp → 允許。
   it('允許站內與白名單協定', () => {
     for (const href of [
-      '/booking',
+      '/blog',
       '#faq',
       'https://wa.me/85212345678',
       'tel:+85255123132',

@@ -1,7 +1,4 @@
-export default defineEventHandler((event) => {
-  const slug = getRouterParam(event, 'slug') ?? ''
-  // hasOwn：避免 constructor、__proto__ 等原型屬性被當成服務
-  if (!Object.hasOwn(serviceDetails, slug))
-    throw createError({ statusCode: 404, message: '找不到服務' })
-  return serviceDetails[slug as keyof typeof serviceDetails]
+// 網站只保留 Blog；舊 API 內容已清空，保留 stub 是為了讓 GitHub 連接器能一次推送。
+export default defineEventHandler(() => {
+  throw createError({ statusCode: 404, message: '找不到此 API' })
 })

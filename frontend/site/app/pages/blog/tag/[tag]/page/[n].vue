@@ -1,0 +1,11 @@
+<script setup lang="ts">
+const route = useRoute()
+const tag = route.params.tag as string
+const page = Number(route.params.n)
+if (!Number.isInteger(page) || page < 2)
+  throw createError({ statusCode: 404, message: '找不到此頁', fatal: true })
+</script>
+
+<template>
+  <BlogListing :page="page" :tag="tag" />
+</template>

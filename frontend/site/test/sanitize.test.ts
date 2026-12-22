@@ -20,7 +20,7 @@ describe('sanitizeArticleHtml', () => {
   // 情境：站內與 https 連結、標題是正常內容 → 保留。
   it('保留站內連結、外部 https 連結與標題', () => {
     const html =
-      '<h2>重點</h2><p><a href="/booking">預約</a><a href="https://example.com">來源</a></p>'
+      '<h2>重點</h2><p><a href="/blog">文章</a><a href="https://example.com">來源</a></p>'
     expect(sanitizeArticleHtml(html)).toBe(html)
   })
 })
