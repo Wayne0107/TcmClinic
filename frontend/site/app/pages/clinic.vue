@@ -18,7 +18,7 @@ useSiteSeo({
       :breadcrumbs="[{ name: '診所資料' }]"
     />
     <section class="section bg-stone pt-12 md:pt-16">
-      <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_240px]">
+      <div class="wrap-narrow">
         <div class="space-y-8">
           <section class="border border-line bg-white p-6 md:p-8" aria-labelledby="clinic-contact">
             <h2
@@ -57,7 +57,6 @@ useSiteSeo({
             <p class="mt-2 text-[15px] leading-7 text-muted">{{ branch.transport }}</p>
           </section>
         </div>
-        <BlogSidebar class="h-fit lg:sticky lg:top-28" />
       </div>
     </section>
   </div>

@@ -104,9 +104,7 @@ const showUpdated = p.updatedAt.slice(0, 10) !== p.publishedAt.slice(0, 10)
       />
     </div>
 
-    <div
-      class="wrap grid gap-10 py-12 md:py-16 lg:grid-cols-[minmax(0,760px)_240px] lg:justify-center"
-    >
+    <div class="wrap-narrow py-12 md:py-16">
       <div>
         <!-- eslint-disable-next-line vue/no-v-html -- 內文已以 sanitize-html 消毒（sanitizeArticleHtml），只保留文章標籤 -->
         <div class="prose-tcm" v-html="html" />
@@ -140,7 +138,6 @@ const showUpdated = p.updatedAt.slice(0, 10) !== p.publishedAt.slice(0, 10)
           </NuxtLink>
         </p>
       </div>
-      <BlogSidebar class="h-fit lg:sticky lg:top-28" />
     </div>
 
     <section

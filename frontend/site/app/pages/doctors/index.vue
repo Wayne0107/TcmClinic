@@ -13,7 +13,7 @@ useSiteSeo({
   <div>
     <PageHero eyebrow="DOCTORS" title="醫師資料" :breadcrumbs="[{ name: '醫師資料' }]" />
     <section class="section bg-stone pt-12 md:pt-16">
-      <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_240px]">
+      <div class="wrap-narrow">
         <div class="space-y-8">
           <article
             v-for="doctor in doctorInfo"
@@ -50,7 +50,6 @@ useSiteSeo({
             </div>
           </article>
         </div>
-        <BlogSidebar class="h-fit lg:sticky lg:top-28" />
       </div>
     </section>
   </div>

@@ -1,6 +1,6 @@
 import { BLOG_CATEGORIES } from '#shared/utils/blog'
 
-// 網站導覽結構（單一來源）：只保留 Blog，頁首與頁尾共用同一份分類選單。
+// 網站導覽結構（單一來源）：首頁、中醫文章、診所資料與醫師資料。
 export interface NavLink {
   label: string
   to: string
@@ -13,7 +13,12 @@ export const blogCategoryLinks: NavLink[] = BLOG_CATEGORIES.map((category) => ({
   to: `/blog/category/${category.slug}`,
 }))
 
-export const mainNav: NavLink[] = [{ label: '中醫文章', to: '/blog', children: blogCategoryLinks }]
+export const mainNav: NavLink[] = [
+  { label: '首頁', to: '/' },
+  { label: '中醫文章', to: '/blog', children: blogCategoryLinks },
+  { label: '診所資料', to: '/clinic' },
+  { label: '醫師資料', to: '/doctors' },
+]
 
 /** 目前路徑是否在此連結（或其子頁）之下 */
 export function isNavActive(link: NavLink, path: string): boolean {
