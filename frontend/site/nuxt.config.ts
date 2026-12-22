@@ -1,10 +1,6 @@
 import tailwindcss from '@tailwindcss/vite'
 
-// 後端位址：預設為後端 launchSettings 的 http 位址，可用環境變數覆寫（docs/FRONTEND.md §5.1）。
-const apiTarget = process.env.API_PROXY_TARGET ?? 'http://localhost:5143'
-// 雛形階段：後端 API 尚未完成，/api/** 由 server/api 的 mock 回應（假資料）。
-// 後端完成後設 NUXT_USE_MOCK_API=false，/api/** 即改為代理到後端，頁面與 composable 不需修改呼叫路徑。
-const useMockApi = process.env.NUXT_USE_MOCK_API !== 'false'
+// 網站只保留 Blog；文章由 server/api 的 mock 回應，不再代理診所後端 API。
 const siteUrl = process.env.NUXT_PUBLIC_SITE_URL ?? 'https://syttcm.com'
 
 export default defineNuxtConfig({
@@ -58,21 +54,13 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
-    // SSR 直接呼叫後端（伺服器端不能用相對路徑）；正式環境以 NUXT_API_BASE 覆寫。
-    apiBase: apiTarget,
     // SSR HTML 是否由 server/plugins/compression.ts 壓縮；Netlify 的 CDN 會自行壓縮，在 Netlify 建置時關閉。
     compressHtml: process.env.NETLIFY !== 'true',
-    public: { siteUrl, useMockApi },
+    public: { siteUrl },
   },
 
   routeRules: {
-    // 瀏覽器端呼叫 /api/...，由 Nitro 代理到後端並去掉前綴（mock 模式下改由 server/api 回應）。
-    '/api/**': {
-      headers: { 'cache-control': 'no-store' },
-      ...(useMockApi ? {} : { proxy: `${apiTarget}/**` }),
-    },
-    // 公開內容頁的短暫快取由 server/plugins/page-cache.ts 設定（不用 '/**'，原因見該檔）。
-    '/booking': { headers: { 'cache-control': 'no-store' } },
+    '/api/**': { headers: { 'cache-control': 'no-store' } },
     '/images/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
     '/media/**': { headers: { 'cache-control': 'public, max-age=2592000' } },
   },

@@ -1,8 +1,8 @@
 <script setup lang="ts">
-// gynecology 主題子頁（如 /gynecology/xxx）；找不到主題時由 ServiceTopicView 回 404
-const route = useRoute()
+// 網站只保留 Blog；舊選單頁面內容已清空，保留 stub 是為了讓 GitHub 連接器能一次推送。
+throw createError({ statusCode: 404, message: '找不到頁面', fatal: true })
 </script>
 
 <template>
-  <ServiceTopicView service="gynecology" :topic="route.params.topic as string" />
+  <div />
 </template>

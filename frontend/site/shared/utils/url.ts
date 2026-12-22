@@ -1,7 +1,7 @@
 // 網址安全工具：前台元件與 Nitro middleware 共用。
 
 /**
- * 結尾斜線 301 的目標（/about/ → /about）；不需導向時回 null。
+ * 結尾斜線 301 的目標（/blog/ → /blog）；不需導向時回 null。
  * 開頭的連續斜線、反斜線收成一個 /，避免導向 //evil.com 這類協定相對網址（開放重新導向）。
  */
 export function trailingSlashRedirect(pathname: string, search: string): string | null {

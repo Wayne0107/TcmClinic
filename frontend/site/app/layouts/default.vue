@@ -1,23 +1,24 @@
 <script setup lang="ts">
-const { data: clinic } = await useClinic()
 const { siteUrl } = useRuntimeConfig().public
 
-// 全站共用的結構化資料：WebSite + 診所（含兩間分店）
-useJsonLd(() =>
-  clinic.value
-    ? [
-        {
-          '@type': 'WebSite',
-          '@id': `${siteUrl}/#website`,
-          url: `${siteUrl}/`,
-          name: clinic.value.name,
-          inLanguage: 'zh-Hant-HK',
-          publisher: { '@id': `${siteUrl}/#clinic` },
-        },
-        schema.clinic(clinic.value, siteUrl),
-      ]
-    : null,
-)
+// 全站只保留 Blog，結構化資料只描述網站與文章集合。
+useJsonLd(() => [
+  {
+    '@type': 'WebSite',
+    '@id': `${siteUrl}/#website`,
+    url: `${siteUrl}/blog`,
+    name: '聖儀堂中醫診所',
+    inLanguage: 'zh-Hant-HK',
+  },
+  {
+    '@type': 'Blog',
+    '@id': `${siteUrl}/blog#blog`,
+    url: `${siteUrl}/blog`,
+    name: '聖儀堂中醫文章',
+    inLanguage: 'zh-Hant-HK',
+    publisher: { '@type': 'Organization', name: '聖儀堂中醫診所' },
+  },
+])
 </script>
 
 <template>
@@ -28,10 +29,9 @@ useJsonLd(() =>
       >跳至主要內容</a
     >
     <SiteHeader />
-    <main id="main" class="flex-1 pb-16 md:pb-0">
+    <main id="main" class="flex-1">
       <slot />
     </main>
     <SiteFooter />
-    <MobileActionBar />
   </div>
 </template>

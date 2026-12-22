@@ -1,49 +1,45 @@
-// mock 資料存取層：集中在此，日後換成呼叫 .NET API 時只需改這裡或改 runtimeConfig.apiBase。
-import type { Doctor, Faq, FaqPageContent, Post, PostSummary } from '#shared/types/api'
+// Blog mock 資料存取層：文章本體在 posts.json，分類與標籤在 post-taxonomy.ts。
+import type { Post, PostSummary } from '#shared/types/api'
+import { blogCategoryBySlug } from '#shared/utils/blog'
 import postsJson from '../mock/posts.json'
-import { doctors as doctorList } from '../mock/doctors'
-import { faqCategories, faqNote, faqs } from '../mock/faqs'
-import { doctorSections } from '../mock/pages/info'
-import { beauty, beautyTopics } from '../mock/services/beauty'
-import { general } from '../mock/services/general'
-import { gynecology, gynecologyTopics } from '../mock/services/gynecology'
-import { slim, slimTopics } from '../mock/services/slim'
+import { postTaxonomy } from '../mock/post-taxonomy'
 
-export const posts = (postsJson as Post[]).toSorted((a, b) =>
-  b.publishedAt.localeCompare(a.publishedAt),
-)
+type StoredPost = Omit<Post, 'category' | 'tags'>
 
-export const serviceDetails = { gynecology, beauty, slim, general } as const
-
-/** 服務主題子頁，鍵為服務 slug */
-export const serviceTopics = {
-  gynecology: gynecologyTopics,
-  beauty: beautyTopics,
-  slim: slimTopics,
-} as const
-
-export const doctors: Doctor[] = doctorList.map((d) =>
-  doctorSections[d.slug] ? { ...d, sections: doctorSections[d.slug] } : d,
-)
-
-/** 常見問題頁：全站 FAQ 依分類列出 */
-export function faqPage(): FaqPageContent {
-  return {
-    seo: {
-      title: '常見問題',
-      description: faqs
-        .slice(0, 3)
-        .map((f) => f.q)
-        .join(''),
-    },
-    banner: { en: 'FAQ', title: '常見問題' },
-    categories: faqCategories.map((c) => ({
-      ...c,
-      items: faqs.filter((f) => f.category === c.slug).map(({ id, q, a }): Faq => ({ id, q, a })),
-    })),
-    note: faqNote,
-  }
+const CATEGORY_LINK_REPLACEMENTS: Record<string, string> = {
+  '/gynecology': '/blog/category/gynecology',
+  '/beauty': '/blog/category/beauty',
+  '/slim': '/blog/category/weight-loss',
 }
+
+/**
+ * 文章寫於完整診所網站時期，內文有連到已清空頁面的連結。
+ * 分類相關連結改到 Blog 分類；其他舊頁面連結只保留文字，避免讀者點到 404。
+ */
+function rewriteLegacyLinks(contentHtml: string): string {
+  return contentHtml.replace(
+    /<a href="(\/[^"]*)">([\s\S]*?)<\/a>/g,
+    (_match, href: string, label: string) => {
+      if (href.startsWith('/blog')) return `<a href="${href}">${label}</a>`
+      const replacement = CATEGORY_LINK_REPLACEMENTS[href]
+      return replacement ? `<a href="${replacement}">${label}</a>` : label
+    },
+  )
+}
+
+export const posts: Post[] = (postsJson as StoredPost[])
+  .map((post) => {
+    const taxonomy = postTaxonomy[post.slug]
+    const category = taxonomy ? blogCategoryBySlug(taxonomy.category) : undefined
+    if (!taxonomy || !category) throw new Error(`文章缺少分類或標籤：${post.slug}`)
+    return {
+      ...post,
+      category,
+      tags: taxonomy.tags,
+      contentHtml: rewriteLegacyLinks(post.contentHtml),
+    }
+  })
+  .toSorted((a, b) => b.publishedAt.localeCompare(a.publishedAt))
 
 export function toSummary({
   contentHtml: _contentHtml,
