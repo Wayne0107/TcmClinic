@@ -105,7 +105,7 @@ const showUpdated = p.updatedAt.slice(0, 10) !== p.publishedAt.slice(0, 10)
     </div>
 
     <div class="wrap-narrow py-12 md:py-16">
-      <!-- eslint-disable-next-line vue/no-v-html -- 內文已以 DOMPurify 消毒（sanitizeArticleHtml），只保留文章標籤 -->
+      <!-- eslint-disable-next-line vue/no-v-html -- 內文已以 sanitize-html 消毒（sanitizeArticleHtml），只保留文章標籤 -->
       <div class="prose-tcm" v-html="html" />
 
       <aside
