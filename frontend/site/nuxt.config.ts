@@ -60,6 +60,11 @@ export default defineNuxtConfig({
   },
 
   routeRules: {
+    // Blog 內容在建置時預先產生，文章頁不依賴 Netlify Function 即時 SSR。
+    '/': { prerender: true },
+    '/blog/**': { prerender: true },
+    '/clinic': { prerender: true },
+    '/doctors': { prerender: true },
     '/api/**': { headers: { 'cache-control': 'no-store' } },
     '/images/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
     '/media/**': { headers: { 'cache-control': 'public, max-age=2592000' } },
@@ -69,7 +74,18 @@ export default defineNuxtConfig({
     // 在 pnpm＋Windows 下，Nitro 會把 nuxt runtime 外部化成 .output/server/node_modules/nuxt，
     // 導致 nuxt/internal/precomputed 對到空的 stub，正式建置的每個頁面都回 500
     //（Either manifest or precomputed data must be provided）。強制打包 nuxt 以避免此問題（.memory MEM-2026-0005）。
-    externals: { inline: ['nuxt'] },
+    externals: {
+      inline: ['nuxt'],
+    },
+    prerender: {
+      crawlLinks: true,
+      routes: ['/', '/blog', '/clinic', '/doctors', '/sitemap.xml', '/robots.txt'],
+      ignore: [
+        /^\/(about|beauty|booking|contact|faq|general|gynecology|offers|pricing|safety|services|slim|visit)(\/|$)/,
+        /^\/doctors\/.+/,
+      ],
+      failOnError: true,
+    },
     // 靜態資源預先壓縮（Brotli／gzip）；SSR HTML 由 server/plugins/compression.ts 壓縮
     compressPublicAssets: { gzip: true, brotli: true },
   },

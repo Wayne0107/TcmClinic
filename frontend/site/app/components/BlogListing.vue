@@ -98,21 +98,24 @@ const breadcrumbs = computed(() => (category || props.tag ? [{ name: title }] : 
     </PageHero>
 
     <section class="section bg-stone pt-12 md:pt-16" :aria-label="`${title}列表`">
-      <div class="wrap">
-        <template v-if="posts.items.length">
-          <PostCard v-if="featured" :post="featured" featured heading-level="h2" class="mb-8" />
-          <ul v-if="rest.length" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            <li v-for="post in rest" :key="post.slug">
-              <PostCard :post="post" heading-level="h2" />
-            </li>
-          </ul>
-          <PaginationNav
-            :page="posts.page"
-            :total-pages="Math.ceil(posts.totalCount / posts.pageSize)"
-            :base-path="basePath"
-          />
-        </template>
-        <p v-else class="bg-white px-6 py-16 text-center text-muted">這個分類暫時未有文章。</p>
+      <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_240px]">
+        <div>
+          <template v-if="posts.items.length">
+            <PostCard v-if="featured" :post="featured" featured heading-level="h2" class="mb-8" />
+            <ul v-if="rest.length" class="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+              <li v-for="post in rest" :key="post.slug">
+                <PostCard :post="post" heading-level="h2" />
+              </li>
+            </ul>
+            <PaginationNav
+              :page="posts.page"
+              :total-pages="Math.ceil(posts.totalCount / posts.pageSize)"
+              :base-path="basePath"
+            />
+          </template>
+          <p v-else class="bg-white px-6 py-16 text-center text-muted">這個分類暫時未有文章。</p>
+        </div>
+        <BlogSidebar class="h-fit lg:sticky lg:top-28" />
       </div>
     </section>
   </div>
