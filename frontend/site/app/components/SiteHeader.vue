@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { NavLink } from '~/utils/nav'
 
-// 頂部導覽：只保留「中醫文章」，桌面版 hover／鍵盤 focus 展開分類，手機版展開分類清單。
+// 頂部導覽：首頁、中醫文章、診所資料、醫師資料；中醫文章展開分類。
 const route = useRoute()
 const open = ref(false)
 const menuButton = useTemplateRef<HTMLButtonElement>('menuButton')
@@ -32,7 +32,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
     class="sticky top-0 z-40 border-b border-line/80 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85"
   >
     <div class="wrap flex h-[68px] max-w-[1320px] items-center justify-between gap-6 md:h-20">
-      <NuxtLink to="/blog" class="flex shrink-0 items-center gap-3 whitespace-nowrap">
+      <NuxtLink to="/" class="flex shrink-0 items-center gap-3 whitespace-nowrap">
         <img
           src="/logo-96.webp"
           alt=""

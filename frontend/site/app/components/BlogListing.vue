@@ -98,7 +98,7 @@ const breadcrumbs = computed(() => (category || props.tag ? [{ name: title }] : 
     </PageHero>
 
     <section class="section bg-stone pt-12 md:pt-16" :aria-label="`${title}列表`">
-      <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_240px]">
+      <div class="wrap">
         <div>
           <template v-if="posts.items.length">
             <PostCard v-if="featured" :post="featured" featured heading-level="h2" class="mb-8" />
@@ -115,7 +115,6 @@ const breadcrumbs = computed(() => (category || props.tag ? [{ name: title }] : 
           </template>
           <p v-else class="bg-white px-6 py-16 text-center text-muted">這個分類暫時未有文章。</p>
         </div>
-        <BlogSidebar class="h-fit lg:sticky lg:top-28" />
       </div>
     </section>
   </div>
