@@ -104,36 +104,43 @@ const showUpdated = p.updatedAt.slice(0, 10) !== p.publishedAt.slice(0, 10)
       />
     </div>
 
-    <div class="wrap-narrow py-12 md:py-16">
-      <!-- eslint-disable-next-line vue/no-v-html -- 內文已以 DOMPurify 消毒（sanitizeArticleHtml），只保留文章標籤 -->
-      <div class="prose-tcm" v-html="html" />
+    <div
+      class="wrap grid gap-10 py-12 md:py-16 lg:grid-cols-[minmax(0,760px)_240px] lg:justify-center"
+    >
+      <div>
+        <!-- eslint-disable-next-line vue/no-v-html -- 內文已以 sanitize-html 消毒（sanitizeArticleHtml），只保留文章標籤 -->
+        <div class="prose-tcm" v-html="html" />
 
-      <aside
-        class="mt-12 border-l-2 border-blush bg-blush-bg/70 px-6 py-5 text-[14px] leading-7 text-muted"
-      >
-        本文只作一般健康教育用途，不能取代註冊中醫師或醫生的面診、診斷與治療。
-      </aside>
-
-      <section class="mt-10 border border-line bg-white p-6" aria-labelledby="author-title">
-        <p class="text-xs tracking-[0.12em] text-blush-ink">作者</p>
-        <h2
-          id="author-title"
-          class="mt-2 font-serif text-xl font-bold tracking-[0.08em] text-cocoa"
+        <aside
+          class="mt-12 border-l-2 border-blush bg-blush-bg/70 px-6 py-5 text-[14px] leading-7 text-muted"
         >
-          {{ post.authorName }}
-        </h2>
-        <p class="mt-3 text-sm leading-7 text-muted">
-          由潘巧儀註冊中醫主理，分享中醫婦科、產後調理、美容、減肥修身、皮膚、消化與起居飲食知識。
+          本文只作一般健康教育用途，不能取代註冊中醫師或醫生的面診、診斷與治療。
+        </aside>
+
+        <section class="mt-10 border border-line bg-white p-6" aria-labelledby="author-title">
+          <p class="text-xs tracking-[0.12em] text-blush-ink">作者</p>
+          <h2
+            id="author-title"
+            class="mt-2 font-serif text-xl font-bold tracking-[0.08em] text-cocoa"
+          >
+            {{ post.authorName }}
+          </h2>
+          <p class="mt-3 text-sm leading-7 text-muted">
+            由潘巧儀註冊中醫主理，分享中醫婦科、產後調理、美容、減肥修身、皮膚、消化與起居飲食知識。
+          </p>
+        </section>
+
+        <BlogShare :title="post.title" :url="articleUrl" class="mt-10" />
+
+        <ArticleQuestion :title="post.title" :url="articleUrl" />
+
+        <p class="mt-10">
+          <NuxtLink :to="`/blog/category/${post.category.slug}`" class="text-link">
+            ← 返回{{ post.category.name }}
+          </NuxtLink>
         </p>
-      </section>
-
-      <BlogShare :title="post.title" :url="articleUrl" class="mt-10" />
-
-      <p class="mt-10">
-        <NuxtLink :to="`/blog/category/${post.category.slug}`" class="text-link">
-          ← 返回{{ post.category.name }}
-        </NuxtLink>
-      </p>
+      </div>
+      <BlogSidebar class="h-fit lg:sticky lg:top-28" />
     </div>
 
     <section

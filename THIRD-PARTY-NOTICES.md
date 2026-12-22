@@ -49,9 +49,7 @@ Manifest 對照：
 | pinia | frontend/admin | 狀態管理 | MIT | https://github.com/vuejs/pinia |
 | vuetify | frontend/admin | 後台 UI 元件 | MIT | https://github.com/vuetifyjs/vuetify |
 | @mdi/js | frontend/admin | Material Design 圖示（SVG） | Apache-2.0 | https://github.com/Templarian/MaterialDesign-JS |
-| isomorphic-dompurify | frontend/site | 醫師專欄文章 HTML 消毒（SSR 與瀏覽器共用） | MIT | https://github.com/kkomelin/isomorphic-dompurify |
-| dompurify（經 isomorphic-dompurify） | frontend/site | HTML 消毒核心（雙授權，採用 Apache-2.0） | Apache-2.0 OR MPL-2.0 | https://github.com/cure53/DOMPurify |
-| jsdom（經 isomorphic-dompurify） | frontend/site | 伺服器端 DOM 實作，供 SSR 消毒 | MIT | https://github.com/jsdom/jsdom |
+| sanitize-html | frontend/site | 中醫文章 HTML 消毒（SSR、預先產生與瀏覽器共用） | MIT | https://github.com/apostrophecms/sanitize-html |
 | Cormorant Garamond 字型（經 @nuxt/fonts 自行託管） | frontend/site | 英文小標字型，隨前台輸出 | OFL-1.1 | https://github.com/CatharsisFonts/Cormorant |
 
 ## Dev / Test / Build-only（不隨產物出貨）
@@ -94,6 +92,7 @@ Manifest 對照：
 | @vitest/coverage-v8 | frontend/site、frontend/admin | 覆蓋率 | MIT | https://github.com/vitest-dev/vitest |
 | @vue/test-utils | frontend/site、frontend/admin | 元件測試 | MIT | https://github.com/vuejs/test-utils |
 | @nuxt/test-utils | frontend/site | Nuxt 執行環境的元件測試 | MIT | https://github.com/nuxt/test-utils |
+| @types/sanitize-html | frontend/site | sanitize-html 型別 | MIT | https://github.com/DefinitelyTyped/DefinitelyTyped |
 | happy-dom | frontend/site、frontend/admin | 測試用 DOM 環境 | MIT | https://github.com/capricorn86/happy-dom |
 | eslint | frontend/shared、site、admin | 程式碼品質檢查 | MIT | https://github.com/eslint/eslint |
 | @nuxt/eslint | frontend/site | Nuxt 的 ESLint 設定產生 | MIT | https://github.com/nuxt/eslint |

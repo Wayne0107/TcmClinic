@@ -193,7 +193,7 @@ API 模組（api.ts、shared/http）
 
 - **XSS**：
   - 預設用模板插值輸出。`v-html` 是 lint 錯誤（`vue/no-v-html`）。
-  - 必須輸出 HTML 時（例如 Blog 文章內文），內容要先以 DOMPurify 消毒，並在那一行用 `eslint-disable-next-line vue/no-v-html` 加註理由。
+  - 必須輸出 HTML 時（例如 Blog 文章內文），內容要先以 sanitize-html 消毒，並在那一行用 `eslint-disable-next-line vue/no-v-html` 加註理由。
   - 後端在儲存時同樣要驗證或消毒，前端消毒不能取代後端。
 - **秘密**：前端程式碼與建置產物都會公開，不得包含任何秘密（API key、簽章金鑰、連線字串）。
   - 只有公開值可以放進 `VITE_*`、`NUXT_PUBLIC_*`。

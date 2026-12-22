@@ -7,6 +7,8 @@ export default defineEventHandler((event) => {
   const tags = [...new Set(posts.flatMap((post) => post.tags))]
   const urls: { loc: string; priority: number; changefreq: string; lastmod?: string }[] = [
     { loc: '/blog', priority: 1, changefreq: 'weekly', lastmod: latest },
+    { loc: '/clinic', priority: 0.8, changefreq: 'monthly' },
+    { loc: '/doctors', priority: 0.8, changefreq: 'monthly' },
     ...BLOG_CATEGORIES.map((category) => ({
       loc: `/blog/category/${category.slug}`,
       priority: 0.8,

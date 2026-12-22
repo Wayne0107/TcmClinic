@@ -1,5 +1,5 @@
 // @vitest-environment node
-// 消毒函式在伺服器端（SSR）以 jsdom 執行；happy-dom 的 HTML 解析與 DOMPurify 不相容，所以本檔改用 node 環境。
+// 消毒函式同時在 SSR、預先產生與瀏覽器執行；本檔用 node 環境驗證伺服器端結果。
 import { describe, expect, it } from 'vitest'
 import { sanitizeArticleHtml } from '../app/utils/sanitize'
 
